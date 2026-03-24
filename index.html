@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Logic Boost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="text-align:center; background:#e6f2ff; font-family:Arial;">
+
+<h1>Logic Boost</h1>
+
+<button onclick="show('hack')">Hackathon</button>
+<button onclick="show('puzzle')">Puzzles</button>
+<button onclick="show('multi')">Multiplayer</button>
+
+<!-- HACKATHON -->
+<div id="hack" style="display:none;">
+<h2>Hackathon</h2>
+<h3>Upcoming Events:</h3>
+
+<div id="out">
+➡️ ABC College → Code Fest (10 AM - 5 PM)<br><br>
+➡️ XYZ College → Hack Day (2 PM - 6 PM)<br><br>
+➡️ DEF College → AI Challenge (9 AM - 3 PM)<br><br>
+➡️ GHI College → Web Dev Sprint (11 AM - 4 PM)<br><br>
+➡️ JKL College → Techathon (1 PM - 7 PM)
+</div>
+
+<br>
+<button onclick="show('home')">Back</button>
+</div>
+
+<!-- PUZZLE -->
+<div id="puzzle" style="display:none;">
+<h2>Puzzle</h2>
+
+<p id="q"></p>
+<input id="a"><br><br>
+
+<button onclick="check()">Submit</button>
+<button onclick="hint()">Hint</button>
+<button onclick="nextQ()">Next</button>
+
+<p id="r"></p>
+<p id="h"></p>
+
+<button onclick="show('home')">Back</button>
+</div>
+
+<!-- MULTIPLAYER -->
+<div id="multi" style="display:none;">
+<h2>Multiplayer</h2>
+<p>Multiple users can open this website</p>
+<p>Real-time feature can be added in future</p>
+
+<button onclick="show('home')">Back</button>
+</div>
+
+<script>
+
+// Hackathon data
+let events = [];
+
+// 30 puzzles
+let puzzles = [
+{q:"2,4,8,16,?", a:"32", h:"×2"},
+{q:"5+3×2=?", a:"11", h:"BODMAS"},
+{q:"10,20,30,?", a:"40", h:"+10"},
+{q:"1,1,2,3,5,?", a:"8", h:"Fibonacci"},
+{q:"Keys but no locks?", a:"keyboard", h:"Computer"},
+{q:"I speak without a mouth?", a:"echo", h:"Sound"},
+{q:"7×6=?", a:"42", h:"Multiply"},
+{q:"Odd one: 2,4,6,9,8", a:"9", h:"Odd"},
+{q:"3,9,27,?", a:"81", h:"×3"},
+{q:"Hands but can't clap?", a:"clock", h:"Time"},
+
+{q:"12,24,36,?", a:"48", h:"+12"},
+{q:"Square of 5?", a:"25", h:"5×5"},
+{q:"Even: 3,7,10,5", a:"10", h:"÷2"},
+{q:"9×9=?", a:"81", h:"Multiply"},
+{q:"Neck but no head?", a:"bottle", h:"Drink"},
+{q:"Gets wetter as dries?", a:"towel", h:"Bathroom"},
+{q:"4,16,64,?", a:"256", h:"×4"},
+{q:"3+3+3=?", a:"9", h:"Add"},
+{q:"Sun rises in?", a:"east", h:"Direction"},
+{q:"2+2=?", a:"4", h:"Basic"},
+
+{q:"15,30,45,?", a:"60", h:"+15"},
+{q:"Cube of 2?", a:"8", h:"2×2×2"},
+{q:"Odd: 11,22,33,44", a:"11", h:"Odd number"},
+{q:"6×7=?", a:"42", h:"Multiply"},
+{q:"Has teeth but can't bite?", a:"comb", h:"Hair"},
+{q:"Full of holes but holds water?", a:"sponge", h:"Cleaning"},
+{q:"5,25,125,?", a:"625", h:"×5"},
+{q:"10-3=?", a:"7", h:"Subtract"},
+{q:"Opposite of hot?", a:"cold", h:"Temperature"},
+{q:"1+1=?", a:"2", h:"Basic"}
+];
+
+// navigation
+function show(x){
+document.getElementById("hack").style.display="none";
+document.getElementById("puzzle").style.display="none";
+document.getElementById("multi").style.display="none";
+
+document.getElementById(x).style.display="block";
+
+if(x=="puzzle"){
+loadQ();
+}
+}
+
+// add hackathon event
+function add(){
+events.push({college:c.value,event:e.value});
+load();
+}
+
+// show events
+function load(){
+let s="";
+events.forEach(i=>{
+s+="➡️ "+i.college+" - "+i.event+"<br>";
+});
+out.innerHTML=s;
+}
+
+// puzzle logic
+let cur;
+
+function loadQ(){
+let newQ;
+do{
+newQ=puzzles[Math.floor(Math.random()*puzzles.length)];
+}while(newQ===cur);
+
+cur=newQ;
+
+q.innerText=cur.q;
+r.innerText="";
+h.innerText="";
+a.value="";
+}
+
+function check(){
+if(a.value.toLowerCase() == cur.a){
+r.innerText="Correct";
+} else {
+r.innerText="Wrong";
+}
+}
+
+function hint(){
+h.innerText=cur.h;
+}
+
+function nextQ(){
+loadQ();
+}
+
+</script>
+
+</body>
+  </html>
